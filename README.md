@@ -24,7 +24,7 @@ Xiaomi AX3000T (MediaTek Filogic 820; Qualcomm RD03v2 через kit), Cudy WR30
 
 ## Версии
 
-Текущая: **v.2.2.10**. История изменений — [CHANGELOG.md](CHANGELOG.md).
+Текущая: **v.2.2.15**. История изменений — [CHANGELOG.md](CHANGELOG.md).
 
 ## Установка
 
