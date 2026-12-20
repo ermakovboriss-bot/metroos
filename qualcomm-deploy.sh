@@ -14,7 +14,7 @@ grep -q '^mita:' /etc/passwd || {
 	echo 'mita:!::0:99999:7:::' >> /etc/shadow
 	echo 'mita:x:1000:' >> /etc/group
 }
-mkdir -p /var/run/mita /etc/mita/profiles
+mkdir -p /var/run/mita /etc/mita/profiles /etc/mita/inbox /etc/sing-box/inbox /etc/xray/inbox /etc/xray/subs
 chown mita:mita /var/run/mita
 chmod 0775 /var/run/mita
 
@@ -34,6 +34,10 @@ chmod 0755 /www/cgi-bin/api 2>/dev/null
 [ -f /etc/init.d/metro-led ] && { /etc/init.d/metro-led enable; /etc/init.d/metro-led start; }
 [ -x /usr/libexec/metro-schedule ] && /usr/libexec/metro-schedule apply
 /etc/init.d/cron restart 2>/dev/null
+
+# привести конфиг sing-box к текущей схеме: селекторы proxy/auto, mieru-out,
+# Clash API на 127.0.0.1:9090, плавное переключение без обрыва
+[ -x /usr/libexec/sb-sub ] && /usr/libexec/sb-sub rebuild
 
 sleep 10
 echo ---state
